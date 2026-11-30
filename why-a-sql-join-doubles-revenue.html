@@ -8,10 +8,10 @@
   FROM invoice_lines
   GROUP BY invoice_id
 )
-SELECT h.invoice_id, h.invoice_total,
-       d.line_count, d.line_total
-FROM invoice_headers AS h
-LEFT JOIN detail AS d ON d.invoice_id = h.invoice_id</code></pre>
+SELECT invoice_headers.invoice_id, invoice_headers.invoice_total,
+       detail.line_count, detail.line_total
+FROM invoice_headers
+LEFT JOIN detail ON detail.invoice_id = invoice_headers.invoice_id</code></pre>
 <p>A17 now produces one row with a header total of $120, two lines, and a line total of $120. The left join also keeps a header whose details are missing. A blank detail total is worth investigating before someone turns it into a zero.</p>
 <h2>Test the tempting shortcut</h2><p>Add a second $120 invoice, B18, with one line. The correct total for the two invoices is $240. Summing the joined headers gives $360. Using <code>SUM(DISTINCT invoice_total)</code> gives $120 because it collapses two legitimate bills with the same price. Those three lines make a small, repeatable test for a reporting query.</p>
 <p>Before shipping, reconcile the header count, the number of distinct invoice keys, and the total dollars to the source for the same period and currency. Check tax, shipping, and discounts separately if the line amounts exclude them. Then ask the analyst who owns the chart a simple question about any point on it. Can they trace the number back to the individual bills that earned it?</p><div class="related"><p>Related reading · <a href="the-file-loaded-is-the-data-right.html">The File Loaded. Is the Data Right?</a></p></div></article></main><footer><a href="/#writing">More writing by Nathan Brenner</a></footer></body></html>
