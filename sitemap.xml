@@ -299,6 +299,12 @@
   </url>
   <url>
     <loc>https://nathan-brenner.github.io/what-sports-give-us-beyond-the-score.html</loc>
+    <image:image>
+      <image:loc>https://nathan-brenner.github.io/images/jcc-basketball-champions.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nathan-brenner.github.io/images/jcc-basketball-group.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://nathan-brenner.github.io/whimsical-deep-sea-wonders.html</loc>
