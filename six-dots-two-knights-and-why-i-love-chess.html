@@ -289,9 +289,9 @@ details:last-child:not([open]) summary{padding-bottom:4px}
 <button class="pick" type="button" id="on-e3" aria-label="Take the queen with the knight on e3" data-knight="e3"></button>
 </div>
 <div class="tools">
-<p class="label">Puzzle 02 · White to move</p>
+<p class="label" id="chess-turn">Puzzle 02 · White to move</p>
 <h2 id="chess-heading">Which knight takes the queen?</h2>
-<p class="rules">Both white knights can reach d5. <span class="interactive">Choose a highlighted knight to try the capture.</span></p>
+<p class="rules" id="chess-prompt">Both white knights can reach d5. <span class="interactive">Choose a highlighted knight to try the capture.</span></p>
 <div class="actions live" id="chess-choices"><button type="button" data-knight="b4">Knight on b4</button><button type="button" data-knight="e3">Knight on e3</button></div>
 <div id="chess-result" class="live" hidden>
 <output id="chess-status" aria-live="polite"></output>
@@ -497,6 +497,14 @@ details:last-child:not([open]) summary{padding-bottom:4px}
   let choice='',phase=0,source;
   function show() {
     const safe=choice==='b4', final=phase===3 || (phase===2 && !safe);
+    const turn = phase===0 ? 'White to move' : phase===1 ? 'Black to move' :
+      phase===3 ? 'Check blocked' : safe ? 'White in check' : 'Checkmate';
+    const heading = phase===0 ? 'Which knight takes the queen?' : phase===1 ? 'What can Black do now?' :
+      phase===3 ? 'The other knight saves the day' : safe ? 'One knight can get back' : 'The king is boxed in';
+    byId('chess-turn').textContent='Puzzle 02 · '+turn;
+    byId('chess-heading').textContent=heading;
+    byId('chess-name').textContent=heading;
+    byId('chess-prompt').hidden=phase!==0;
     options.forEach(option=>option.hidden=phase!==0);
     byId('chess-choices').hidden=phase!==0;
     result.hidden=phase===0;
@@ -524,7 +532,10 @@ details:last-child:not([open]) summary{padding-bottom:4px}
     const reply='Black moves the rook from a8 to a1.';
     const block='The knight on e3 jumps to f1, blocking the check. If the rook takes it, your king takes the rook.';
     const mate='Checkmate. Neither knight can stop the rook, and your pawns leave the king no escape.';
-    desc.textContent=initial+' '+capture+(phase>=2 ? ' '+reply : '')+(phase===3 ? ' '+block : phase===2&&!safe ? ' '+mate : '');
+    const other = phase===3 ? 'f1' : safe ? 'e3' : 'b4';
+    desc.textContent=turn+'. White has a king on g1, knights on d5 and '+other+
+      ', and pawns on f2, g2 and h2. Black has a king on g8, a rook on '+
+      (phase>=2 ? 'a1' : 'a8')+', and pawns on f7, g7 and h7.';
     status.textContent=phase===1 ? capture : phase===3 ? block : reply+' '+(safe?'Check! Can you block safely?':mate);
     status.dataset.type=final ? (safe?'safe':'mate') : '';
     step.textContent=phase===1 ? 'See Black’s reply' : 'Show the block';
