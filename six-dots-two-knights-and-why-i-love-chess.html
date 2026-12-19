@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVHCR6WV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Six Dots, Two Knights, and Why I Love Chess | Nathan Brenner</title>
+<meta name="author" content="Nathan Brenner">
+<meta name="description" content="Try a six-dot logic puzzle and a chess position where either knight can take the queen. Nathan Brenner on the fun of figuring out what happens next.">
+<link rel="canonical" href="https://nathan-brenner.github.io/six-dots-two-knights-and-why-i-love-chess.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan Brenner">
+<meta property="og:title" content="Six Dots, Two Knights, and Why I Love Chess">
+<meta property="og:description" content="Try a six-dot logic puzzle and a chess position where either knight can take the queen. Nathan Brenner on the fun of figuring out what happens next.">
+<meta property="og:url" content="https://nathan-brenner.github.io/six-dots-two-knights-and-why-i-love-chess.html">
+<meta property="og:image" content="https://nathan-brenner.github.io/images/six-dots-two-knights.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Six dots around two chess knights beside the title of Nathan Brenner’s essay.">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:section" content="Personal writing">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Six Dots, Two Knights, and Why I Love Chess",
+  "description": "Try a six-dot logic puzzle and a chess position where either knight can take the queen. Nathan Brenner on the fun of figuring out what happens next.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://nathan-brenner.github.io/#person",
+    "name": "Nathan Brenner",
+    "url": "https://nathan-brenner.github.io/"
+  },
+  "mainEntityOfPage": "https://nathan-brenner.github.io/six-dots-two-knights-and-why-i-love-chess.html",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "articleSection": "Personal writing",
+  "inLanguage": "en-US",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://nathan-brenner.github.io/images/six-dots-two-knights.png",
+    "width": 1200,
+    "height": 630
+  }
+}
+</script>
+<style>
+:root{--paper:#f7f6f2;--field:#fffef9;--ink:#182b35;--muted:#415861;--accent:#176455;--rule:#c9d2d1;--gold:#e9b855}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.72 system-ui,sans-serif}
+header,main,footer{width:min(calc(100% - 36px),744px);margin:auto}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:20px 0;font-size:14px}
+header{border-bottom:1px solid var(--rule)}
+header a:first-child{font-weight:750;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.brand{display:grid;place-items:center;width:32px;height:32px;background:#112c34;color:white;border-radius:8px;font-size:12px;letter-spacing:.06em}
+footer{border-top:1px solid var(--rule);color:var(--muted);margin-bottom:18px}
+article{padding:39px 0 32px}
+a{color:var(--accent);text-underline-offset:.22em}
+:focus-visible{outline:3px solid #2063bd;outline-offset:3px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(39px,7.6vw,66px);letter-spacing:-.045em;margin:13px 0 17px}
+h2{font-size:clamp(29px,4.6vw,39px);letter-spacing:-.025em;margin:35px 0 14px}
+.eyebrow,.label{margin:0;font-weight:750;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.by{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px;margin-bottom:26px}
+p{margin:0 0 17px;text-wrap:pretty}
+article>p:not(.by):not(.eyebrow){max-width:68ch}
+.lead{font:italic clamp(25px,4.4vw,33px)/1.35 Georgia,serif;color:var(--accent);margin-bottom:8px}
+.challenge{margin:25px 0 20px;padding:clamp(12px,2.3vw,22px);border-radius:16px;background:var(--field);border:1px solid #d5dcd5;scroll-margin-top:10px}
+.play{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(0,1fr);gap:22px;align-items:center}
+.board{width:100%;max-width:460px;margin:auto;min-width:0}
+.board svg{width:100%;height:auto;display:block;overflow:visible;aspect-ratio:1}
+.tools{display:flex;flex-direction:column;gap:13px;font-size:15px;line-height:1.5;min-width:0}
+.tools p{margin:0}
+.tools h2{margin:0;font-size:clamp(26px,3.8vw,30px);line-height:1.12}
+.tools output{display:block;font-size:15px;font-weight:650;line-height:1.46;overflow-wrap:anywhere}
+.tools .actions{display:flex;flex-wrap:wrap;gap:9px}
+button,summary{font:inherit;color:var(--accent);font-weight:650;cursor:pointer;touch-action:manipulation}
+button{min-height:44px;border-radius:8px;padding:8px 12px;border:1px solid #a6bbb4;background:var(--field);font-size:14px}
+.actions button{flex:1 1 auto}
+button.strong{background:var(--accent);color:white;border-color:var(--accent)}
+button:disabled{cursor:default;opacity:.48}
+@media(hover:hover){button:enabled:hover{background:#e4f2e8}button.strong:enabled:hover{background:#0f4b40}summary:hover,a:hover{color:#0b3c34}}
+button:active{transform:translateY(1px)}
+button.link{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:5px;margin:-6px 0 -6px -5px;align-self:flex-start}
+.under{margin-top:14px;border-top:1px solid #d8e0da;font-size:15px;line-height:1.6}
+details{padding:0 3px}
+summary{padding:11px 0}
+details+details{border-top:1px solid #e0e5df}
+details p{margin:0 0 12px}
+details:last-child:not([open]) summary{padding-bottom:4px}
+.solution{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:20px;align-items:center}
+.solution svg{width:100%;max-width:230px;display:block;margin:0 auto}
+#field{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#field .spot{cursor:pointer}
+#field .route{stroke-linecap:round;stroke-linejoin:round;fill:none}
+#dot-status{font-variant-numeric:tabular-nums}
+#dot-status[data-type="warn"]{color:#a63224}
+#dot-status[data-type="done"]{color:var(--accent)}
+#chess-wrap{position:relative}
+#chess-wrap .chess{user-select:none;-webkit-user-select:none}
+.pick{position:absolute;width:11.5942%;height:11.5942%;min-height:0;padding:0;border:0;background:none!important;outline-offset:1px;border-radius:0}
+.pick:enabled:hover,.pick:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}
+#on-b4{left:17.63285%;top:47.58454%}
+#on-e3{left:52.41546%;top:59.17874%}
+#chess-status{font-weight:500}
+#chess-status:empty{display:none}
+#chess-choices{gap:8px}
+#chess-choices button{flex:1 1 85px}
+#chess-status[data-type="mate"]{color:#a63224}
+#chess-status[data-type="safe"]{color:var(--accent)}
+#chess-result{display:grid;gap:10px}
+#chess-result .link{margin-top:0}
+
+#chess-wrap [id^=piece-]{pointer-events:none}
+@media(max-width:690px){
+  article{padding-top:26px}
+  .play{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .tools{display:contents}
+  .label,.tools h2,.tools .rules{order:-1}
+  .board{width:min(100%,380px)}
+  .tools h2{margin-top:-3px}
+  button.link{align-self:center;margin-inline:0}
+  .tools output{text-align:center}
+  .under{margin-top:11px}
+  .solution{grid-template-columns:1fr;gap:0}
+  .play .actions button{flex:1}
+  #chess-wrap{margin:4px auto}
+  #chess-result{justify-items:stretch}
+  #reset-chess{justify-self:center}
+}
+@media(max-width:405px){header,footer{font-size:13px}header,main,footer{width:calc(100% - 28px)}.challenge{padding:12px}body{font-size:16px}.brand{display:none}}
+@media print{.actions,button,header,.tools output,.under,footer{display:none!important}.challenge{break-inside:avoid}.board{max-width:300px}}
+</style>
+<noscript><style>.live,.pick,.interactive{display:none!important}#field{touch-action:auto;cursor:default}</style></noscript>
+</head>
+<body>
+<header><a href="/"><span class="brand" aria-hidden="true">NB</span>Nathan Brenner</a><a href="/#personal-writing">Personal writing</a></header>
+<main>
+<article>
+<p class="eyebrow">Games &amp; logic</p>
+<h1>Six Dots, Two Knights, and Why I Love Chess</h1>
+<p class="by">By Nathan Brenner <span aria-hidden="true">·</span> <time datetime="2026-12-18">December 18, 2026</time></p>
+<p class="lead">“Not possible, right?”</p>
+<p>That was my first reaction to a puzzle I saw in a game ad. The second somebody started explaining it, I had a much stronger opinion.</p>
+<p>“I want to try.”</p>
+<p>The ad had an IQ scale across the top with a picture of Isaac Newton at the high end. I’ll concede calculus to Newton. I’d like a shot at the dots.</p>
+<p>Two lines were already drawn when I saw it. I’m giving you a clean board, but you can load those two lines if you want to see what I was looking at.</p>
+
+<section id="dots" class="challenge" aria-labelledby="dot-heading">
+<div class="play">
+<div class="board">
+<svg id="field" viewBox="0 0 400 400" tabindex="0" role="application" aria-labelledby="dot-heading" aria-describedby="board-desc dot-rules keys" xmlns="http://www.w3.org/2000/svg">
+<desc id="board-desc">Blue circles at the top and below left of center. Green triangles at the left and right edges. Red squares at the bottom and above right of center.</desc>
+<circle cx="200" cy="200" r="164" fill="#f5f6ee" stroke="#253f43" stroke-width="3"/><polyline class="route" stroke="#2365cc" stroke-width="10"/>
+<polyline class="route" stroke="#00865c" stroke-width="10"/>
+<polyline class="route" stroke="#d34032" stroke-width="10"/><circle id="halo" r="27" fill="none" stroke-width="2.5" style="display:none"/><g class="spot" transform="translate(200 36)"><circle r="22" fill="#2365cc" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><circle r="7"/></g></g><g class="spot" transform="translate(161 233)"><circle r="22" fill="#2365cc" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><circle r="7"/></g></g><g class="spot" transform="translate(36 200)"><circle r="22" fill="#00865c" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><path d="M0-10 9 7h-18Z"/></g></g><g class="spot" transform="translate(364 200)"><circle r="22" fill="#00865c" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><path d="M0-10 9 7h-18Z"/></g></g><g class="spot" transform="translate(200 364)"><circle r="22" fill="#d34032" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><rect x="-7" y="-7" width="14" height="14" rx="1.5"/></g></g><g class="spot" transform="translate(236 176)"><circle r="22" fill="#d34032" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><rect x="-7" y="-7" width="14" height="14" rx="1.5"/></g></g><circle id="tip" r="6" stroke="#fffef9" stroke-width="2" style="display:none"/>
+</svg>
+</div>
+<div class="tools">
+<p class="label">Puzzle 01</p>
+<h2 id="dot-heading">Can you connect all three pairs?</h2>
+<p class="rules" id="dot-rules">Join matching dots inside the circle. Keep lines apart and avoid the other dots. <span class="interactive">Drag or tap along a path. Start on either end to redraw it.</span></p>
+<output class="live" id="dot-status" aria-live="polite">0 of 3 pairs</output>
+<div class="actions live"><button type="button" id="undo" disabled>Undo</button><button type="button" id="clear" disabled>Clear</button></div>
+<button class="link live" type="button" id="load">Load the two lines I saw</button>
+<noscript>Try tracing the paths on paper, or turn on JavaScript to draw here.</noscript>
+</div>
+</div>
+<div class="under">
+<details><summary>Give me a hint</summary>
+<p>Imagine the green line is a fence from one edge of the circle to the other. Which dots need to be on the same side of that fence?</p>
+</details>
+<details><summary>Show me one solution</summary>
+<div class="solution"><div>
+<p>The green line in the ad went above both inner dots. That left one blue dot on each side, so my first instinct was right as long as I left that line alone.</p>
+<p>Starting at the left green dot, dip below the inner blue, go up between the two inner dots, then arch over the red on your way to the right. Now both blue dots are on the same side. Both reds are together, too. Two straight lines finish the job.</p>
+</div><svg role="img" viewBox="0 0 400 400" aria-label="Solved board. The green line bends below blue and above red. Each other pair connects directly."><circle cx="200" cy="200" r="164" fill="#f5f6ee" stroke="#253f43" stroke-width="3"/><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M200 36L161 233" stroke="#2365cc"/><path d="M36 200C80 234 104 286 152 286S198 236 198 203S193 121 238 121 326 167 364 200" stroke="#00865c"/><path d="M200 364 236 176" stroke="#d34032"/></g><g class="spot" transform="translate(200 36)"><circle r="22" fill="#2365cc" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><circle r="7"/></g></g><g class="spot" transform="translate(161 233)"><circle r="22" fill="#2365cc" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><circle r="7"/></g></g><g class="spot" transform="translate(36 200)"><circle r="22" fill="#00865c" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><path d="M0-10 9 7h-18Z"/></g></g><g class="spot" transform="translate(364 200)"><circle r="22" fill="#00865c" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><path d="M0-10 9 7h-18Z"/></g></g><g class="spot" transform="translate(200 364)"><circle r="22" fill="#d34032" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><rect x="-7" y="-7" width="14" height="14" rx="1.5"/></g></g><g class="spot" transform="translate(236 176)"><circle r="22" fill="#d34032" stroke="#fffef9" stroke-width="2"/><g fill="#fffef9"><rect x="-7" y="-7" width="14" height="14" rx="1.5"/></g></g></svg></div>
+</details>
+<details class="interactive"><summary>Play with a keyboard</summary>
+<p id="keys">Tab to the circle and press B, G or R to start a line. Hold Shift with the letter to start at the other end. Use the arrow keys to draw, or Shift and an arrow for smaller steps. Escape cancels the current line.</p>
+</details>
+</div>
+</section>
+
+<h2>Would you take a free queen?</h2>
+<p>I love chess. Where else can I come up with a brilliant plan and have somebody sitting right across from me who’s willing to spend their entire afternoon showing me what’s wrong with it?</p>
+<p>Here’s a position I set up for you. White has two ways to take Black’s queen. Either way, you get the queen and your knight lands on the exact same square.</p>
+<p>One of those captures gets you checkmated on the very next move.</p>
+
+<section id="chess" class="challenge" aria-labelledby="chess-heading">
+<div class="play">
+<div class="board" id="chess-wrap">
+<svg class="chess" role="img" aria-labelledby="chess-name chess-desc" viewBox="-25 -5 414 414" xmlns="http://www.w3.org/2000/svg"><title id="chess-name">Which knight should take the queen?</title><desc id="chess-desc">White has a king on g1, knights on b4 and e3, and pawns on f2, g2 and h2. Black has a king on g8, queen on d5, rook on a8 and pawns on f7, g7 and h7. White to move.</desc>
+<rect id="sq-a8" x="0" y="0" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-b8" x="48" y="0" width="48" height="48" fill="#77a597"/>
+<rect id="sq-c8" x="96" y="0" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-d8" x="144" y="0" width="48" height="48" fill="#77a597"/>
+<rect id="sq-e8" x="192" y="0" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-f8" x="240" y="0" width="48" height="48" fill="#77a597"/>
+<rect id="sq-g8" x="288" y="0" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-h8" x="336" y="0" width="48" height="48" fill="#77a597"/>
+<rect id="sq-a7" x="0" y="48" width="48" height="48" fill="#77a597"/>
+<rect id="sq-b7" x="48" y="48" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-c7" x="96" y="48" width="48" height="48" fill="#77a597"/>
+<rect id="sq-d7" x="144" y="48" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-e7" x="192" y="48" width="48" height="48" fill="#77a597"/>
+<rect id="sq-f7" x="240" y="48" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-g7" x="288" y="48" width="48" height="48" fill="#77a597"/>
+<rect id="sq-h7" x="336" y="48" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-a6" x="0" y="96" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-b6" x="48" y="96" width="48" height="48" fill="#77a597"/>
+<rect id="sq-c6" x="96" y="96" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-d6" x="144" y="96" width="48" height="48" fill="#77a597"/>
+<rect id="sq-e6" x="192" y="96" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-f6" x="240" y="96" width="48" height="48" fill="#77a597"/>
+<rect id="sq-g6" x="288" y="96" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-h6" x="336" y="96" width="48" height="48" fill="#77a597"/>
+<rect id="sq-a5" x="0" y="144" width="48" height="48" fill="#77a597"/>
+<rect id="sq-b5" x="48" y="144" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-c5" x="96" y="144" width="48" height="48" fill="#77a597"/>
+<rect id="sq-d5" x="144" y="144" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-e5" x="192" y="144" width="48" height="48" fill="#77a597"/>
+<rect id="sq-f5" x="240" y="144" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-g5" x="288" y="144" width="48" height="48" fill="#77a597"/>
+<rect id="sq-h5" x="336" y="144" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-a4" x="0" y="192" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-b4" x="48" y="192" width="48" height="48" fill="#e9b855"/>
+<rect id="sq-c4" x="96" y="192" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-d4" x="144" y="192" width="48" height="48" fill="#77a597"/>
+<rect id="sq-e4" x="192" y="192" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-f4" x="240" y="192" width="48" height="48" fill="#77a597"/>
+<rect id="sq-g4" x="288" y="192" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-h4" x="336" y="192" width="48" height="48" fill="#77a597"/>
+<rect id="sq-a3" x="0" y="240" width="48" height="48" fill="#77a597"/>
+<rect id="sq-b3" x="48" y="240" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-c3" x="96" y="240" width="48" height="48" fill="#77a597"/>
+<rect id="sq-d3" x="144" y="240" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-e3" x="192" y="240" width="48" height="48" fill="#e9b855"/>
+<rect id="sq-f3" x="240" y="240" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-g3" x="288" y="240" width="48" height="48" fill="#77a597"/>
+<rect id="sq-h3" x="336" y="240" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-a2" x="0" y="288" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-b2" x="48" y="288" width="48" height="48" fill="#77a597"/>
+<rect id="sq-c2" x="96" y="288" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-d2" x="144" y="288" width="48" height="48" fill="#77a597"/>
+<rect id="sq-e2" x="192" y="288" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-f2" x="240" y="288" width="48" height="48" fill="#77a597"/>
+<rect id="sq-g2" x="288" y="288" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-h2" x="336" y="288" width="48" height="48" fill="#77a597"/>
+<rect id="sq-a1" x="0" y="336" width="48" height="48" fill="#77a597"/>
+<rect id="sq-b1" x="48" y="336" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-c1" x="96" y="336" width="48" height="48" fill="#77a597"/>
+<rect id="sq-d1" x="144" y="336" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-e1" x="192" y="336" width="48" height="48" fill="#77a597"/>
+<rect id="sq-f1" x="240" y="336" width="48" height="48" fill="#e9eedf"/>
+<rect id="sq-g1" x="288" y="336" width="48" height="48" fill="#77a597"/>
+<rect id="sq-h1" x="336" y="336" width="48" height="48" fill="#e9eedf"/>
+<g fill="#334d50" font-family="system-ui,sans-serif" font-weight="600" font-size="14" text-anchor="middle">
+<text x="-13" y="29">8</text><text x="24" y="402">a</text>
+<text x="-13" y="77">7</text><text x="72" y="402">b</text>
+<text x="-13" y="125">6</text><text x="120" y="402">c</text>
+<text x="-13" y="173">5</text><text x="168" y="402">d</text>
+<text x="-13" y="221">4</text><text x="216" y="402">e</text>
+<text x="-13" y="269">3</text><text x="264" y="402">f</text>
+<text x="-13" y="317">2</text><text x="312" y="402">g</text>
+<text x="-13" y="365">1</text><text x="360" y="402">h</text>
+</g>
+<path id="attack" d="M27 360H308" stroke="#b23e33" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 9" opacity="0"/>
+<g id="piece-a8" transform="translate(0 0)"><g stroke="#fcf5e4" fill="#102e33" color="#fcf5e4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 6h6v5h6V6h6v5h6V6h6v11l-5 5v10l4 6H10l4-6V22l-5-5Z"/><path d="M10 17h28M14 22h20M14 32h20"/><path d="M10 38h28l3 5H7Z"/></g></g>
+<g id="piece-g8" transform="translate(288 0)"><g stroke="#fcf5e4" fill="#102e33" color="#fcf5e4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3v10m-5-6h10" fill="none" stroke="#102e33" stroke-width="2.4"/><path d="M24 25C10 5 0 23 11 32v7h26v-7C48 23 38 5 24 25Z"/><path d="M24 25q-11-12 0-13 11 1 0 13Z"/><path d="M11 31q13-5 26 0M11 35q13-5 26 0"/><path d="M10 38h28l3 5H7Z"/></g></g>
+<g id="piece-f7" transform="translate(240 48)"><g stroke="#fcf5e4" fill="#102e33" color="#fcf5e4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 39c0-6 6-7 6-15-4-1-5-5-3-7 1-1 2-1 3-1a7 7 0 1 1 10 0c2 0 4 1 4 4 0 2-2 4-4 4 0 8 6 9 6 15Z"/><path d="M19 24h10"/><path d="M13 38h22l3 5H10Z"/></g></g>
+<g id="piece-g7" transform="translate(288 48)"><g stroke="#fcf5e4" fill="#102e33" color="#fcf5e4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 39c0-6 6-7 6-15-4-1-5-5-3-7 1-1 2-1 3-1a7 7 0 1 1 10 0c2 0 4 1 4 4 0 2-2 4-4 4 0 8 6 9 6 15Z"/><path d="M19 24h10"/><path d="M13 38h22l3 5H10Z"/></g></g>
+<g id="piece-h7" transform="translate(336 48)"><g stroke="#fcf5e4" fill="#102e33" color="#fcf5e4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M13 39c0-6 6-7 6-15-4-1-5-5-3-7 1-1 2-1 3-1a7 7 0 1 1 10 0c2 0 4 1 4 4 0 2-2 4-4 4 0 8 6 9 6 15Z"/><path d="M19 24h10"/><path d="M13 38h22l3 5H10Z"/></g></g>
+<g id="piece-d5" transform="translate(144 144)"><g stroke="#fcf5e4" fill="#102e33" color="#fcf5e4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M11 32 6 12l10 10 0-14 8 12 8-12v14l10-10-5 20 2 7H9Z"/><path d="M11 31q13-5 26 0M11 35q13-5 26 0"/><circle cx="6" cy="12" r="2.5"/><circle cx="16" cy="8" r="2.5"/><circle cx="24" cy="17" r="2.5"/><circle cx="32" cy="8" r="2.5"/><circle cx="42" cy="12" r="2.5"/><path d="M10 38h28l3 5H7Z"/></g></g>
+<g id="piece-b4" transform="translate(48 192)"><g stroke="#102e33" fill="#fffdf3" color="#102e33" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"><path d="M9 39c0-6 4-9 10-13 3-2 4-5 4-8l-7 5-4 5-7-4 2-6L17 8l1-5 6 4c11 1 15 12 15 32Z"/><path d="M26 11q9 7 9 22M8 22l2-1M12 35h25"/><circle cx="17" cy="15" r="1.7" fill="currentColor" stroke="none"/><path d="M10 38h28l3 5H7Z"/></g></g>
+<g id="piece-e3" transform="translate(192 240)"><g stroke="#102e33" fill="#fffdf3" color="#102e33" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"><path d="M9 39c0-6 4-9 10-13 3-2 4-5 4-8l-7 5-4 5-7-4 2-6L17 8l1-5 6 4c11 1 15 12 15 32Z"/><path d="M26 11q9 7 9 22M8 22l2-1M12 35h25"/><circle cx="17" cy="15" r="1.7" fill="currentColor" stroke="none"/><path d="M10 38h28l3 5H7Z"/></g></g>
+<g id="piece-f2" transform="translate(240 288)"><g stroke="#102e33" fill="#fffdf3" color="#102e33" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"><path d="M13 39c0-6 6-7 6-15-4-1-5-5-3-7 1-1 2-1 3-1a7 7 0 1 1 10 0c2 0 4 1 4 4 0 2-2 4-4 4 0 8 6 9 6 15Z"/><path d="M19 24h10"/><path d="M13 38h22l3 5H10Z"/></g></g>
+<g id="piece-g2" transform="translate(288 288)"><g stroke="#102e33" fill="#fffdf3" color="#102e33" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"><path d="M13 39c0-6 6-7 6-15-4-1-5-5-3-7 1-1 2-1 3-1a7 7 0 1 1 10 0c2 0 4 1 4 4 0 2-2 4-4 4 0 8 6 9 6 15Z"/><path d="M19 24h10"/><path d="M13 38h22l3 5H10Z"/></g></g>
+<g id="piece-h2" transform="translate(336 288)"><g stroke="#102e33" fill="#fffdf3" color="#102e33" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"><path d="M13 39c0-6 6-7 6-15-4-1-5-5-3-7 1-1 2-1 3-1a7 7 0 1 1 10 0c2 0 4 1 4 4 0 2-2 4-4 4 0 8 6 9 6 15Z"/><path d="M19 24h10"/><path d="M13 38h22l3 5H10Z"/></g></g>
+<g id="piece-g1" transform="translate(288 336)"><g stroke="#102e33" fill="#fffdf3" color="#102e33" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3v10m-5-6h10" fill="none" stroke="#102e33" stroke-width="2.4"/><path d="M24 25C10 5 0 23 11 32v7h26v-7C48 23 38 5 24 25Z"/><path d="M24 25q-11-12 0-13 11 1 0 13Z"/><path d="M11 31q13-5 26 0M11 35q13-5 26 0"/><path d="M10 38h28l3 5H7Z"/></g></g></svg>
+<button class="pick" type="button" id="on-b4" aria-label="Take the queen with the knight on b4" data-knight="b4"></button>
+<button class="pick" type="button" id="on-e3" aria-label="Take the queen with the knight on e3" data-knight="e3"></button>
+</div>
+<div class="tools">
+<p class="label">Puzzle 02 · White to move</p>
+<h2 id="chess-heading">Which knight takes the queen?</h2>
+<p class="rules">Both white knights can reach d5. <span class="interactive">Choose a highlighted knight to try the capture.</span></p>
+<div class="actions live" id="chess-choices"><button type="button" data-knight="b4">Knight on b4</button><button type="button" data-knight="e3">Knight on e3</button></div>
+<div id="chess-result" class="live" hidden>
+<output id="chess-status" aria-live="polite"></output>
+<button id="chess-step" class="strong" type="button">See Black’s reply</button>
+<button id="reset-chess" class="link" type="button">Try the other knight</button>
+</div>
+<noscript>Pick b4 or e3, then open the explanation below.</noscript>
+</div></div>
+<div class="under">
+<details><summary>A quick refresher on the pieces</summary>
+<p>A knight jumps two squares in one direction and one to the side. A rook travels in a straight line along a row or column. The king moves one square and can never step into check. Checkmate means the king is under attack and no legal move can save it.</p></details>
+<details><summary>Why the choice matters</summary>
+<p>Take the queen with the knight on <strong>b4</strong>. If Black brings the rook from a8 to a1 to check your king, the knight you left on e3 can jump to f1 and block. The king protects f1, so if the rook takes that knight, your king can take the rook. The knight can also reach d1, but there the rook can take it and deliver checkmate.</p>
+<p>Try it the other way. After the e3 knight takes the queen, the rook comes down to a1 and attacks along the bottom row. Your own pawns take away all three squares in front of your king. Neither knight can get back in time to block the rook or capture it. That’s checkmate.</p>
+</details>
+</div>
+</section>
+
+<h2>The move I keep thinking about</h2>
+<p>When I looked at the ad, I was trying to figure out where to draw the last line. Somewhere along the way I’d added a rule of my own. The first two lines had to stay put.</p>
+<p>On the chessboard, I can make the same mistake in reverse. I’m so interested in what a knight can do on d5 that I forget to ask what it’s doing right where it is.</p>
+<p>That’s the kind of logic I enjoy in a game. I can spend five minutes thinking three moves ahead and still miss something I’d have seen if I’d taken five seconds to imagine the board without that knight.</p>
+<p>One of my favorite parts of chess comes after a close game. Somebody starts putting the pieces back, but only as far as the move they’re still thinking about.</p>
+<p><em>“What if I’d gone here instead?”</em></p>
+<p>Five minutes ago, we were trying to beat each other. Now we’re leaning over the board trying to solve the same problem together.</p>
+</article>
+</main>
+<footer><a href="/#personal-writing">Back to personal writing</a><span>© 2026 Nathan Brenner</span></footer>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const field = byId('field');
+  const dots = [[200, 36], [161, 233], [36, 200], [364, 200], [200, 364], [236, 176]];
+  const colors = ["#2365cc", "#00865c", "#d34032"];
+  const ink = [...field.querySelectorAll('.route')];
+  const spots = [...field.querySelectorAll('.spot')];
+  const halo = byId('halo'), tip = byId('tip'), status = byId('dot-status');
+  const undo = byId('undo'), clear = byId('clear');
+  const pair = i => Math.floor(i / 2);
+  const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const interpolate = (a,b,t) => [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
+  const history = [];
+  let lines = [null,null,null], drawing = null, press = null;
+  const targetSize = () => Math.max(26, Math.min(34, 8800/field.getBoundingClientRect().width));
+
+  // Keep each line densely sampled so even a jump between taps checks the whole route.
+  function walk(a,b,visit) {
+    const n = Math.max(1, Math.ceil(distance(a,b)/2));
+    for (let j=1; j<=n; j++) if (visit(interpolate(a,b,j/n)) === false) break;
+  }
+  function position(node, p, color) {
+    node.setAttribute('cx',p[0]);
+    node.setAttribute('cy',p[1]);
+    node.setAttribute(node===tip ? 'fill' : 'stroke',color);
+  }
+  function render(warning='') {
+    const active = drawing ? pair(drawing.start) : -1;
+    ink.forEach((path,j) => {
+      const pts = j===active ? drawing.points : lines[j];
+      path.setAttribute('points',pts ? pts.join(' ') : '');
+    });
+    spots.forEach((dot,i) => dot.setAttribute('opacity',active<0 || pair(i)===active ? 1 : .68));
+    halo.style.display = tip.style.display = drawing ? '' : 'none';
+    if (drawing) {
+      position(halo,dots[drawing.start^1],colors[active]);
+      position(tip,drawing.points.at(-1),colors[active]);
+    }
+    const count = lines.filter((line,j) => line && j!==active).length;
+    const label = warning || (count===3 ? 'Solved! All three pairs connected.' : count+' of 3 pairs');
+    status.dataset.type = warning ? 'warn' : count===3 ? 'done' : '';
+    if (status.textContent!==label) status.textContent=label;
+    undo.disabled = !drawing && !history.length;
+    clear.disabled = !drawing && !count;
+  }
+  function begin(i) {
+    drawing = {start:i,points:[dots[i]]};
+    render();
+  }
+  function save(next) {
+    history.push(lines);
+    if (history.length>50) history.shift();
+    lines = next;
+    drawing = null;
+    render();
+  }
+  function obstacle(p) {
+    const i=drawing.start, k=pair(i);
+    if (distance(p,[200,200])>160 && distance(p,dots[i])>21 && distance(p,dots[i^1])>21) return 'Stay inside the circle';
+    for (let j=0; j<dots.length; j++) {
+      if (pair(j)!==k && distance(p,dots[j])<26) return 'Go around the other dots';
+    }
+    for (let j=0; j<3; j++) {
+      if (j===k || !lines[j]) continue;
+      for (const q of lines[j]) {
+        if ((q[0]-p[0])**2+(q[1]-p[1])**2<101) return 'Lines can’t cross';
+      }
+    }
+    return '';
+  }
+  function draw(end) {
+    const points=drawing.points, goal=dots[drawing.start^1], hit=targetSize();
+    let warning='';
+    walk(points.at(-1),end,p => {
+      warning=obstacle(p);
+      if (warning) return false;
+      if (distance(p,goal)<=hit) {
+        const tail=[];
+        walk(p,goal,q => { tail.push(q); });
+        if (tail.every(q=>!obstacle(q))) {
+          const next=lines.slice();
+          next[pair(drawing.start)]=points.concat([p],tail);
+          save(next);
+          return false;
+        }
+      }
+      if (distance(p,points.at(-1))<1) return;
+      // Moving back over the current path removes a loop.
+      for (let t=points.length-4; t>=0; t--) {
+        const q=points[t];
+        if ((q[0]-p[0])**2+(q[1]-p[1])**2<16) {points.length=t+1;break;}
+      }
+      points.push(p);
+    });
+    if (drawing) render(warning);
+  }
+  function coords(e) {
+    const r=field.getBoundingClientRect();
+    return [(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*400/r.height];
+  }
+  field.addEventListener('pointerdown',e=>{
+    if (press || e.button!==0) return;
+    e.preventDefault();
+    const p=coords(e), hit=targetSize(), i=dots.findIndex(d=>distance(d,p)<=hit);
+    if (!drawing && i<0) {render('Start on a dot');return;}
+    field.focus({preventScroll:true});
+    field.setPointerCapture(e.pointerId);
+    press={id:e.pointerId,at:p,moved:false};
+    if (!drawing || (i>=0 && i!==(drawing.start^1))) begin(i);
+    else draw(p);
+  });
+  field.addEventListener('pointermove',e=>{
+    if (!press || press.id!==e.pointerId || !drawing) return;
+    const p=coords(e);
+    if (!press.moved && distance(p,press.at)<4) return;
+    press.moved=true;
+    draw(p);
+  });
+  field.addEventListener('pointerup',e=>{
+    if (press?.id!==e.pointerId) return;
+    if (drawing && distance(coords(e),press.at)>4) draw(coords(e));
+    press=null;
+  });
+  for (const event of ['pointercancel','lostpointercapture']) {
+    field.addEventListener(event,e=>{ if (press?.id===e.pointerId) press=null; });
+  }
+  undo.onclick=()=>{
+    if (drawing) drawing=null;
+    else if (history.length) lines=history.pop();
+    press=null;
+    render();
+  };
+  clear.onclick=()=>{
+    press=null;
+    if (lines.some(Boolean)) save([null,null,null]);
+    else {drawing=null;render();}
+  };
+  byId('load').onclick=()=>{
+    press=null;
+    const green=[dots[2]], red=[dots[4]];
+    for (const point of [[96,168],[149,141],[195,117],[217,110],[234,111],[255,118],[281,130],[305,146],[331,168],dots[3]]) {
+      walk(green.at(-1),point,p=>{green.push(p);});
+    }
+    walk(dots[4],dots[5],p=>{red.push(p);});
+    save([null,green,red]);
+  };
+  field.addEventListener('keydown',e=>{
+    if (e.metaKey || e.altKey || e.ctrlKey || press) return;
+    const j=['b','g','r'].indexOf(e.key.toLowerCase());
+    if (j>=0) {e.preventDefault();begin(2*j+(e.shiftKey?1:0));return;}
+    if (e.key==='Escape' && drawing) {drawing=null;render();return;}
+    const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if (drawing && dir) {
+      e.preventDefault();
+      draw(drawing.points.at(-1).map((c,k)=>c+dir[k]*(e.shiftKey?3:8)));
+    }
+  });
+  render();
+})();
+
+(() => {
+  const byId=id=>document.getElementById(id);
+  const options=[...document.querySelectorAll('[data-knight]')];
+  const result=byId('chess-result'), status=byId('chess-status');
+  const step=byId('chess-step'),reset=byId('reset-chess');
+  const desc=byId('chess-desc'), initial=desc.textContent;
+  const square=s=>byId('sq-'+s),piece=s=>byId('piece-'+s);
+  const squares=['b4','e3','d5','a1','a8','f1','g1'];
+  const original=Object.fromEntries(squares.map(s=>[s,square(s).getAttribute('fill')]));
+  const put=(from,to)=>{
+    const tile=square(to);
+    piece(from).setAttribute('transform','translate('+tile.getAttribute('x')+' '+tile.getAttribute('y')+')');
+  };
+  let choice='',phase=0,source;
+  function show() {
+    const safe=choice==='b4', final=phase===3 || (phase===2 && !safe);
+    options.forEach(option=>option.hidden=phase!==0);
+    byId('chess-choices').hidden=phase!==0;
+    result.hidden=phase===0;
+    step.hidden=final;
+    for (const s of squares) square(s).setAttribute('fill',original[s]);
+    piece('d5').style.display=phase===0 ? '' : 'none';
+    put('b4',choice==='b4' ? 'd5' : 'b4');
+    put('e3',choice==='e3' ? 'd5' : phase===3 ? 'f1' : 'e3');
+    put('a8',phase>=2 ? 'a1' : 'a8');
+    const ray=byId('attack');
+    ray.setAttribute('opacity',phase>=2 ? 1 : 0);
+    ray.setAttribute('d',phase===3 ? 'M27 360H260' : 'M27 360H308');
+    if (!phase) {
+      desc.textContent=initial;
+      status.textContent='';
+      return;
+    }
+    square('b4').setAttribute('fill','#77a597');
+    square('e3').setAttribute('fill','#77a597');
+    square('d5').setAttribute('fill','#f7d98e');
+    if (phase>=2) square('a1').setAttribute('fill','#efad98');
+    if (phase===2) square('g1').setAttribute('fill','#efad98');
+    if (phase===3) square('f1').setAttribute('fill','#a0dfa9');
+    const capture='Your knight from '+choice+' takes the queen on d5.';
+    const reply='Black moves the rook from a8 to a1.';
+    const block='The knight on e3 jumps to f1, blocking the check. If the rook takes it, your king takes the rook.';
+    const mate='Checkmate. Neither knight can stop the rook, and your pawns leave the king no escape.';
+    desc.textContent=initial+' '+capture+(phase>=2 ? ' '+reply : '')+(phase===3 ? ' '+block : phase===2&&!safe ? ' '+mate : '');
+    status.textContent=phase===1 ? capture : phase===3 ? block : reply+' '+(safe?'Check! Can you block safely?':mate);
+    status.dataset.type=final ? (safe?'safe':'mate') : '';
+    step.textContent=phase===1 ? 'See Black’s reply' : 'Show the block';
+    reset.textContent=final ? 'Try the other knight' : 'Reset position';
+    (final?reset:step).focus({preventScroll:true});
+  }
+  options.forEach(option=>option.onclick=()=>{
+    source=option;choice=option.dataset.knight;phase=1;show();
+  });
+  step.onclick=()=>{if (phase===1 || (phase===2 && choice==='b4')) {phase++;show();}};
+  reset.onclick=()=>{phase=0;choice='';show();source?.focus({preventScroll:true});};
+  show();
+})();
+
+</script>
+</body>
+</html>

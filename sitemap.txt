@@ -20,6 +20,7 @@ https://nathan-brenner.github.io/ramsey-solana-meme-coin.html
 https://nathan-brenner.github.io/ramsey-whippet.html
 https://nathan-brenner.github.io/reproducing-a-month-end-report.html
 https://nathan-brenner.github.io/site-directory.html
+https://nathan-brenner.github.io/six-dots-two-knights-and-why-i-love-chess.html
 https://nathan-brenner.github.io/testing-a-weekly-volume-forecast.html
 https://nathan-brenner.github.io/testing-ai-invoice-extraction.html
 https://nathan-brenner.github.io/the-file-loaded-is-the-data-right.html
