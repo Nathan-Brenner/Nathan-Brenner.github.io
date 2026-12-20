@@ -100,6 +100,10 @@ h2 em{color:var(--accent)}
 #board.crowns svg{width:82%;position:absolute;stroke:currentColor;stroke-linejoin:round;stroke-width:1.6;fill:currentColor}
 .crowns button.mark{color:#3a4f53}
 /* Bridges */
+#bridgeExample{display:flex;align-items:center;gap:14px;margin:14px 0 0;color:#344f55;font-size:15px;line-height:1.4}
+#bridgeExample svg{width:32%;max-width:134px;flex:none;background:linear-gradient(140deg,#287b7c,#103841);border-radius:10px}
+#bridgeExample strong{display:block;color:var(--accent);font-size:18px;letter-spacing:.025em;margin-bottom:2px}
+@media(max-width:920px){#bridgeExample{font-size:14px;gap:10px;margin-top:10px}#bridgeExample strong{font-size:16px}}
 #board.bridges{background:radial-gradient(ellipse at 72% 21%,#287b7c,#14515b 65%,#103841);box-shadow:inset 0 2px 0 #c5f9ea59,0 3px 0 #092f39,0 16px 24px -12px #1038416b}
 .bridges button{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);font:bold 4.6cqw/1 system-ui,sans-serif;color:#183339;display:grid;place-items:center}
 .bridges button:before{content:"";position:absolute;inset:8%;background:#ffebbc;border:1px solid #fcf8d8;border-radius:50%;box-shadow:0 .65cqw 0 #b28950,0 1.15cqw 1.4cqw #00182079;z-index:-1}

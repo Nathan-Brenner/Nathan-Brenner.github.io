@@ -46,7 +46,7 @@ const games = [
   },
   {
     id:'bridges', title:'Island <em>Bridges</em>', level:'Expert', build:bridges,
-    rules:'Connect every island in one network. Each number is its bridge total. Join nearest islands horizontally or vertically, with up to two bridges per pair. No crossings.',
+    rules:'Each island’s number tells you how many lines must touch it. Each line counts at both ends. Connect all the islands in one network without crossing lines.',
     hints:[
       'A 5 with only three neighbors needs a bridge in every direction available to it. Start with the 5 on the left edge.',
       'The 2 directly below that 5 must give at least one bridge to the 5. So the next 2 down can’t send both bridges up. Send one to the right and see which vertical routes that blocks.'
@@ -116,6 +116,7 @@ function choose() {
   $('level').textContent=game.level;
   $('title').innerHTML=game.title;
   $('rules').textContent=game.rules;
+  $('bridgeExample').hidden=game.id!=='bridges';
   document.title=$('title').textContent+' | The Puzzle Table | Nathan Brenner';
   board.className=game.id;
   board.replaceChildren();
@@ -376,10 +377,20 @@ function bridges() {
       if(values[k] && (i===a||i===b)) seen.add(i===a?b:a);
     });
     const isolated=complete===dots.length && seen.size!==dots.length;
-    const status=selected!==-1?'Tap its neighbor. Repeat the pair for two, then zero.':
-      over?'Coral islands have too many bridges. Repeat a pair to change it.':
-      isolated?'All totals match, but there are separate groups. Link them together.':
-      'Tap two islands. Repeat the pair to double or remove a bridge.';
+    let status='Tap two neighboring islands in a row or column. Repeat the pair to add a second line, then again to remove both.';
+    if(selected!==-1) {
+      const target=dots[selected][2], count=degree[selected], left=target-count;
+      const need=left>0?left+' more needed':left===0?'total reached':(-left)+' too many';
+      status=count+' of '+target+(target===1?' line, ':' lines, ')+need+'. Tap the next island up, down, left or right.';
+    } else if(over) {
+      status='Coral islands have too many lines. Repeat a pair to change it.';
+    } else if(isolated) {
+      status='All totals match, but there are separate groups. Link them together.';
+    } else if(moves.length) {
+      const count=values[moves.at(-1)];
+      if(count===1) status='Tap the same pair again to add a second line. Green means an island has the right total.';
+      if(count===2) status='A double bridge adds two lines at each end. Tap the same pair again to remove both.';
+    }
     report('Islands with the right total',complete,dots.length,status,
       !isolated && complete===dots.length && 'All 16 islands connected in one network!',selected===-1 && (over||isolated));
   }

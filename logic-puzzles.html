@@ -24,8 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A wooden tracing puzzle and a colored crown board from The Puzzle Table.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="logic-puzzles.css">
-<script src="logic-puzzles.js" defer></script>
+<link rel="stylesheet" href="logic-puzzles.css?v=2">
+<script src="logic-puzzles.js?v=2" defer></script>
 </head>
 <body>
 <header>
@@ -48,6 +48,16 @@
       <div class="eyebrow"><span id="number">Puzzle 01</span><i></i><span id="level">Warm-up</span></div>
       <h2 id="title">Light the <em>Lamp</em></h2>
       <p id="rules">Trace every groove in one continuous line. You can visit a dot twice, but you can’t retrace a groove.</p>
+      <figure id="bridgeExample" hidden>
+        <svg viewBox="0 0 134 82" role="img" aria-label="A central 5 has two lines to the left, two to the right and one above.">
+          <g stroke="#ffd67f" stroke-width="3.5"><path d="M18 53H116M18 61H116M67 18V57"/></g>
+          <g fill="#9de2bb" stroke="#c9ffe6"><circle cx="19" cy="57" r="13"/><circle cx="115" cy="57" r="13"/><circle cx="67" cy="18" r="13"/><circle cx="67" cy="57" r="16"/></g>
+          <g text-anchor="middle" fill="#13333a" font-family="system-ui,sans-serif" font-size="15" font-weight="700">
+            <text x="19" y="62">2</text><text x="115" y="62">2</text><text x="67" y="23">1</text><text x="67" y="63" font-size="18">5</text>
+          </g>
+        </svg>
+        <figcaption><strong>2 + 2 + 1 = 5</strong>Each double bridge counts twice. This 5 has five lines but only three neighbors.</figcaption>
+      </figure>
     </div>
     <div class="stage">
       <div id="board" role="group" aria-labelledby="title" aria-describedby="rules status"></div>
