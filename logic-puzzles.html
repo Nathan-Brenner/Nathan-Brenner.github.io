@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVHCR6WV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>The Puzzle Table | Five Logic Puzzles by Nathan Brenner</title>
+<meta name="author" content="Nathan Brenner">
+<meta name="description" content="Play five original logic puzzles. Trace a lamp in one stroke, crack a safe, light a switchboard, place eight crowns and connect an archipelago. Hints included.">
+<link rel="canonical" href="https://nathan-brenner.github.io/logic-puzzles.html">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:title" content="The Puzzle Table | Nathan Brenner">
+<meta property="og:description" content="Can you solve all five? Start with a one-stroke lamp and work your way up to Island Bridges.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan Brenner">
+<meta property="og:url" content="https://nathan-brenner.github.io/logic-puzzles.html">
+<meta property="og:image" content="https://nathan-brenner.github.io/images/puzzle-table.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wooden tracing puzzle and a colored crown board from The Puzzle Table.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="logic-puzzles.css">
+<script src="logic-puzzles.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="/" class="brand"><span aria-hidden="true">NB</span>Nathan Brenner</a>
+  <a href="/#projects" class="back"><span aria-hidden="true">←</span> Side projects</a>
+</header>
+<main>
+  <div class="shelf">
+    <div class="collection"><h1>The Puzzle Table</h1><span id="score">0 of 5 solved</span></div>
+    <nav aria-label="Choose a puzzle">
+      <a href="#lamp" aria-current="page"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 9H4zM10 12c0 3-5 2-5 6 0 2 2 3 4 3h6c2 0 4-1 4-3 0-4-5-3-5-6"/></svg>Lamp</a>
+      <a href="#safe"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="10.5" cy="12" r="4"/><path d="m10.5 12 2.6-3M18 10v4M3 8h2m-2 8h2"/></svg>Safe</a>
+      <a href="#switches"><svg viewBox="0 0 24 24"><path d="M5 3v4m0 4v10M12 3v11m0 4v3M19 3v5m0 4v9"/><circle cx="5" cy="9" r="2.2"/><circle cx="12" cy="16" r="2.2"/><circle cx="19" cy="10" r="2.2"/></svg>Switches</a>
+      <a href="#crowns"><svg viewBox="0 0 24 24"><path d="m2 6 5.5 5L12 4l4.5 7L22 6l-3 11H5zM6 20h12"/></svg>Crowns</a>
+      <a href="#bridges"><svg viewBox="0 0 24 24"><path d="M2 15h20M6 5v14M18 5v14M2 10q3 0 4-5 6 13 12 0 1 5 4 5M10 11v4m4-4v4"/></svg>Bridges</a>
+    </nav>
+  </div>
+  <section aria-labelledby="title" class="game">
+    <div class="brief">
+      <div class="eyebrow"><span id="number">Puzzle 01</span><i></i><span id="level">Warm-up</span></div>
+      <h2 id="title">Light the <em>Lamp</em></h2>
+      <p id="rules">Trace every groove in one continuous line. You can visit a dot twice, but you can’t retrace a groove.</p>
+    </div>
+    <div class="stage">
+      <div id="board" role="group" aria-labelledby="title" aria-describedby="rules status"></div>
+    </div>
+    <div class="controls">
+      <div class="progress"><span id="measure"></span><span id="counter"></span></div>
+      <div class="track" aria-hidden="true"><div id="meter"></div></div>
+      <div id="feedback" role="status" aria-atomic="true"><span id="status"></span></div>
+      <div class="actions">
+        <button id="undo" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg>Undo</button>
+        <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset</button>
+        <button id="hint" aria-controls="tip" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
+        <a id="next" hidden href="#safe">Next <span aria-hidden="true">→</span></a>
+      </div>
+      <aside id="tip" hidden>
+        <button id="dismiss" aria-label="Close hint">×</button>
+        <strong id="tipTitle"></strong>
+        <p id="tipText" aria-live="polite"></p>
+        <button id="more"></button>
+      </aside>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to play the five interactive puzzles.</p></noscript>
+</main>
+<footer><a href="six-dots-two-knights-and-why-i-love-chess.html">More games &amp; logic <span aria-hidden="true">→</span></a><span>© 2026 Nathan Brenner</span></footer>
+</body>
+</html>
