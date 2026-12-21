@@ -76,6 +76,9 @@
     <loc>https://nathan-brenner.github.io/logic-puzzles.html</loc>
   </url>
   <url>
+    <loc>https://nathan-brenner.github.io/measuring-parcel-coverage-with-gis.html</loc>
+  </url>
+  <url>
     <loc>https://nathan-brenner.github.io/nathan-brenner-art-gallery-photo.html</loc>
     <image:image>
       <image:loc>https://nathan-brenner.github.io/images/nathan-brenner-art-gallery.webp</image:loc>
@@ -330,5 +333,4 @@
   <url>
     <loc>https://nathan-brenner.github.io/why-average-turnaround-time-rose.html</loc>
   </url>
-  <url><loc>https://nathan-brenner.github.io/measuring-parcel-coverage-with-gis.html</loc></url>
 </urlset>
