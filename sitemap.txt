@@ -6,6 +6,7 @@ https://nathan-brenner.github.io/data-quality-before-dashboard.html
 https://nathan-brenner.github.io/hidden-cost-manual-work-automation-roi.html
 https://nathan-brenner.github.io/hidden-risks-outsourcing-domestic-customers.html
 https://nathan-brenner.github.io/hybrid-onsite-work-collaboration.html
+https://nathan-brenner.github.io/measuring-parcel-coverage-with-gis.html
 https://nathan-brenner.github.io/lighting-hanukkah-candles-with-pearl.html
 https://nathan-brenner.github.io/logic-puzzles.html
 https://nathan-brenner.github.io/nathan-brenner-art-gallery-photo.html
