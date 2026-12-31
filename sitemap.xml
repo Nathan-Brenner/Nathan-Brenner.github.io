@@ -9,6 +9,9 @@
       <image:loc>https://nathan-brenner.github.io/images/whimsical-deep-sea-wonders-cover.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://nathan-brenner.github.io/images/nathan-brenner-beach-rainbow.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://nathan-brenner.github.io/images/nathan-brenner-garden-portrait.webp</image:loc>
     </image:image>
     <image:image>
@@ -103,6 +106,12 @@
     <loc>https://nathan-brenner.github.io/nathan-brenner-beach-day-photo.html</loc>
     <image:image>
       <image:loc>https://nathan-brenner.github.io/images/nathan-brenner-beach-day.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nathan-brenner.github.io/nathan-brenner-beach-rainbow-photo.html</loc>
+    <image:image>
+      <image:loc>https://nathan-brenner.github.io/images/nathan-brenner-beach-rainbow.webp</image:loc>
     </image:image>
   </url>
   <url>
